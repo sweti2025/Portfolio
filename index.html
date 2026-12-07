@@ -244,6 +244,8 @@ const certs = [
 ];
 const G='https://github.com/sweti2025/';
 const projects = [
+  { n:'Medora-AI', priv:1, t:'Medora AI', d:'Healthcare web app demo: book doctors, live vitals dashboard (simulated heart rate, SpO2), AI health guide, dark mode and calm music. Fictional demo data, not medical advice.', tags:['Healthcare','Web App','Dark Mode'], cat:['web','ai'], live:'https://medora-ai-ashy.vercel.app', img:'media/proj/medora.jpg', f:1 },
+  { n:'FitFlow-AI', priv:1, t:'FitFlow AI', d:'Fitness companion web app: food diary with calorie goals, AI meal photo estimate, step counter, guided workouts and progress tracking. Data stays on your device.', tags:['Fitness','AI Photo Estimate','Web App'], cat:['web','ai'], live:'https://fitflow-ai-nu.vercel.app', img:'media/proj/fitflow.jpg', f:1 },
   { n:'ZeroCostRevenueEngine', t:'ZeroCost Revenue Engine', d:'End-to-end zero-cost AI sales automation pipeline with a human approval workflow.', tags:['Python','AI Automation','APIs'], cat:['ai'], img:'ZeroCostRevEng.jpg', f:1 },
   { n:'EduMentor-AI', t:'EduMentor-AI', d:'AI-powered learning assistant built with Streamlit and Google Gemini: summarizes notes, generates quizzes.', tags:['Python','Streamlit','Gemini API'], cat:['ai'], img:'EDUMENTOR AI.svg', f:1 },
   { n:'Supermarket-Sales-Analytics', t:'Supermarket Sales Analytics', d:'Data cleaning, EDA and SQL analytics on 1,000 sales records with an interactive Streamlit dashboard.', tags:['Python','Pandas','SQL','Plotly'], cat:['ai'], img:'supermarketsales.svg', f:1 },
@@ -311,7 +313,7 @@ grid.innerHTML = projects.map(p => `
     </div>
     <div class="p-6 flex flex-col flex-1"><h3 class="text-lg font-semibold mb-2">${p.t}</h3><p class="text-sm text-slate-600 dark:text-slate-300 mb-4 flex-1">${p.d}</p>
     <div class="flex flex-wrap gap-2 mb-4">${p.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
-    <div class="flex items-center gap-5 text-sm font-medium"><a class="text-purple-600 dark:text-purple-300 hover:underline" href="${G+p.n}" target="_blank" rel="noopener"><i class="fab fa-github mr-1"></i>Code</a>${p.live?`<a class="text-fuchsia-600 dark:text-fuchsia-300 hover:underline" href="${p.live}" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square mr-1"></i>Live demo</a>`:''}</div></div>
+    <div class="flex items-center gap-5 text-sm font-medium">${p.priv?'':`<a class="text-purple-600 dark:text-purple-300 hover:underline" href="${G+p.n}" target="_blank" rel="noopener"><i class="fab fa-github mr-1"></i>Code</a>`}${p.live?`<a class="text-fuchsia-600 dark:text-fuchsia-300 hover:underline" href="${p.live}" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square mr-1"></i>Live demo</a>`:''}</div></div>
   </div>`).join('');
 
 // ---------- filter ----------
